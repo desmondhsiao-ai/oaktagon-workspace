@@ -14,6 +14,11 @@ import { RawInbox } from "./RawInbox";
 import { PluginSlot } from "./PluginSlot";
 import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable";
 
 export function Workspace() {
   return (
@@ -35,44 +40,59 @@ export function Workspace() {
         </div>
       </header>
 
-      {/* Main grid: 3 cols x 3 rows
-          col 1: File Explorer (rows 1-2)   | col 2: AI (rows 1-2)   | col 3: Saved (1), Clipboard (2)
-          row 3: SQLite editor (cols 1-2)                                            | GEID (col 3)
-      */}
-      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-[1fr_1fr_1fr] gap-px bg-border-strong p-px">
-        <div className="col-start-1 row-span-2 min-h-0">
-          <Panel title="File Explorer" icon={Folder}>
-            <FileExplorer />
-          </Panel>
-        </div>
+      {/* Resizable workspace */}
+      <div className="min-h-0 flex-1 bg-border-strong">
+        <ResizablePanelGroup direction="vertical">
+          {/* Top region: File Explorer | AI | (Prompt / Clipboard) */}
+          <ResizablePanel defaultSize={66} minSize={20}>
+            <ResizablePanelGroup direction="horizontal">
+              <ResizablePanel defaultSize={28} minSize={12}>
+                <Panel title="File Explorer" icon={Folder}>
+                  <FileExplorer />
+                </Panel>
+              </ResizablePanel>
+              <ResizableHandle />
+              <ResizablePanel defaultSize={44} minSize={20}>
+                <Panel title="AI / Agent" icon={MessageSquare}>
+                  <AIChat />
+                </Panel>
+              </ResizablePanel>
+              <ResizableHandle />
+              <ResizablePanel defaultSize={28} minSize={14}>
+                <ResizablePanelGroup direction="vertical">
+                  <ResizablePanel defaultSize={45} minSize={15}>
+                    <Panel title="Prompt & Template Manager" icon={Bookmark}>
+                      <PluginSlot label="Saved Prompts / Templates" />
+                    </Panel>
+                  </ResizablePanel>
+                  <ResizableHandle />
+                  <ResizablePanel defaultSize={55} minSize={15}>
+                    <Panel title="Clipboard Manager" icon={Clipboard}>
+                      <RawInbox />
+                    </Panel>
+                  </ResizablePanel>
+                </ResizablePanelGroup>
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </ResizablePanel>
 
-        <div className="col-start-2 row-span-2 min-h-0">
-          <Panel title="AI / Agent" icon={MessageSquare}>
-            <AIChat />
-          </Panel>
-        </div>
+          <ResizableHandle />
 
-        <div className="col-start-3 row-start-1 min-h-0">
-          <Panel title="Prompt & Template Manager" icon={Bookmark}>
-            <PluginSlot label="Saved Prompts / Templates" />
-          </Panel>
-        </div>
-
-        <div className="col-start-3 row-start-2 min-h-0">
-          <Panel title="Clipboard Manager" icon={Clipboard}>
-            <RawInbox />
-          </Panel>
-        </div>
-
-        <div className="col-span-2 col-start-1 row-start-3 min-h-0">
-          <SqlEditor />
-        </div>
-
-        <div className="col-start-3 row-start-3 min-h-0">
-          <Panel title="GEID — Activity Log" icon={Activity}>
-            <ActivityLog />
-          </Panel>
-        </div>
+          {/* Bottom region: SqlEditor | GEID */}
+          <ResizablePanel defaultSize={34} minSize={15}>
+            <ResizablePanelGroup direction="horizontal">
+              <ResizablePanel defaultSize={72} minSize={30}>
+                <SqlEditor />
+              </ResizablePanel>
+              <ResizableHandle />
+              <ResizablePanel defaultSize={28} minSize={14}>
+                <Panel title="GEID — Activity Log" icon={Activity}>
+                  <ActivityLog />
+                </Panel>
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </ResizablePanel>
+        </ResizablePanelGroup>
       </div>
     </div>
   );
