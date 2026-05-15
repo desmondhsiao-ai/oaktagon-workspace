@@ -39,7 +39,7 @@ export function Workspace() {
           col 1: File Explorer (rows 1-2)   | col 2: AI (rows 1-2)   | col 3: Saved (1), Clipboard (2)
           row 3: SQLite editor (cols 1-2)                                            | GEID (col 3)
       */}
-      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-[1fr_1fr_1fr] gap-2 p-2">
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-[1fr_1fr_1fr] gap-px bg-border-strong p-px">
         <div className="col-start-1 row-span-2 min-h-0">
           <Panel title="File Explorer" icon={Folder}>
             <FileExplorer />
