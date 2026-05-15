@@ -11,7 +11,6 @@ import {
   Settings,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Panel } from "./Panel";
 import { FileExplorer } from "./FileExplorer";
 import { AIChat } from "./AIChat";
 import { RawInbox } from "./RawInbox";
