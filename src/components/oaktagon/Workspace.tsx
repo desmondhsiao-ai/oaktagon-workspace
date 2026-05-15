@@ -1,16 +1,16 @@
 import {
   Activity,
   Bell,
+  Bookmark,
+  Clipboard,
   Folder,
-  Inbox,
   MessageSquare,
-  Puzzle,
   Settings,
 } from "lucide-react";
 import { Panel } from "./Panel";
 import { FileExplorer } from "./FileExplorer";
-import { RawInbox } from "./RawInbox";
 import { AIChat } from "./AIChat";
+import { RawInbox } from "./RawInbox";
 import { PluginSlot } from "./PluginSlot";
 import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
@@ -35,31 +35,44 @@ export function Workspace() {
         </div>
       </header>
 
-      {/* Top 60% — 3x2 grid */}
-      <div className="grid min-h-0 shrink-0 basis-[60%] grid-cols-3 grid-rows-2 gap-2 p-2">
-        <Panel title="File Explorer" icon={Folder}>
-          <FileExplorer />
-        </Panel>
-        <Panel title="Raw Data Inbox" icon={Inbox}>
-          <RawInbox />
-        </Panel>
-        <Panel title="AI Chat / Tasks" icon={MessageSquare}>
-          <AIChat />
-        </Panel>
-        <Panel title="Plugin Slot A" icon={Puzzle}>
-          <PluginSlot label="Plugin Slot A" />
-        </Panel>
-        <Panel title="Plugin Slot B" icon={Puzzle}>
-          <PluginSlot label="Plugin Slot B" />
-        </Panel>
-        <Panel title="Notifications / Activity" icon={Activity}>
-          <ActivityLog />
-        </Panel>
-      </div>
+      {/* Main grid: 3 cols x 3 rows
+          col 1: File Explorer (rows 1-2)   | col 2: AI (rows 1-2)   | col 3: Saved (1), Clipboard (2)
+          row 3: SQLite editor (cols 1-2)                                            | GEID (col 3)
+      */}
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-[1fr_1fr_1fr] gap-2 p-2">
+        <div className="col-start-1 row-span-2 min-h-0">
+          <Panel title="File Explorer" icon={Folder}>
+            <FileExplorer />
+          </Panel>
+        </div>
 
-      {/* Bottom 40% — SQLite editor */}
-      <div className="min-h-0 flex-1">
-        <SqlEditor />
+        <div className="col-start-2 row-span-2 min-h-0">
+          <Panel title="AI / Agent" icon={MessageSquare}>
+            <AIChat />
+          </Panel>
+        </div>
+
+        <div className="col-start-3 row-start-1 min-h-0">
+          <Panel title="Prompt & Template Manager" icon={Bookmark}>
+            <PluginSlot label="Saved Prompts / Templates" />
+          </Panel>
+        </div>
+
+        <div className="col-start-3 row-start-2 min-h-0">
+          <Panel title="Clipboard Manager" icon={Clipboard}>
+            <RawInbox />
+          </Panel>
+        </div>
+
+        <div className="col-span-2 col-start-1 row-start-3 min-h-0">
+          <SqlEditor />
+        </div>
+
+        <div className="col-start-3 row-start-3 min-h-0">
+          <Panel title="GEID — Activity Log" icon={Activity}>
+            <ActivityLog />
+          </Panel>
+        </div>
       </div>
     </div>
   );
