@@ -45,9 +45,9 @@ export function Workspace() {
 
       {/* Resizable workspace */}
       <div className="min-h-0 flex-1 bg-border-strong">
-        <Group orientation="vertical" className="flex h-full w-full flex-col">
+        <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
           <RPanel defaultSize={66} minSize={20} className="min-h-0">
-            <Group orientation="horizontal" className="flex h-full w-full">
+            <PanelGroup direction="horizontal" className="flex h-full w-full">
               <RPanel defaultSize={28} minSize={12} className="min-w-0">
                 <Panel title="File Explorer" icon={Folder}>
                   <FileExplorer />
@@ -61,7 +61,7 @@ export function Workspace() {
               </RPanel>
               <VHandle />
               <RPanel defaultSize={28} minSize={14} className="min-w-0">
-                <Group orientation="vertical" className="flex h-full w-full flex-col">
+                <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
                   <RPanel defaultSize={45} minSize={15} className="min-h-0">
                     <Panel title="Prompt & Template Manager" icon={Bookmark}>
                       <PluginSlot label="Saved Prompts / Templates" />
@@ -73,15 +73,15 @@ export function Workspace() {
                       <RawInbox />
                     </Panel>
                   </RPanel>
-                </Group>
+                </PanelGroup>
               </RPanel>
-            </Group>
+            </PanelGroup>
           </RPanel>
 
           <HHandle />
 
           <RPanel defaultSize={34} minSize={15} className="min-h-0">
-            <Group orientation="horizontal" className="flex h-full w-full">
+            <PanelGroup direction="horizontal" className="flex h-full w-full">
               <RPanel defaultSize={72} minSize={30} className="min-w-0">
                 <SqlEditor />
               </RPanel>
@@ -91,9 +91,9 @@ export function Workspace() {
                   <ActivityLog />
                 </Panel>
               </RPanel>
-            </Group>
+            </PanelGroup>
           </RPanel>
-        </Group>
+        </PanelGroup>
       </div>
     </div>
   );
