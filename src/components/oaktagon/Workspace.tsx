@@ -14,14 +14,6 @@ import { RawInbox } from "./RawInbox";
 import { PluginSlot } from "./PluginSlot";
 import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
-import { PanelGroup, Panel as RPanel, PanelResizeHandle } from "react-resizable-panels";
-
-const VHandle = () => (
-  <PanelResizeHandle className="relative w-px shrink-0 bg-border-strong cursor-col-resize after:absolute after:inset-y-0 after:-left-1 after:-right-1 after:content-[''] hover:bg-primary/60 data-[resize-handle-state=drag]:bg-primary transition-colors" />
-);
-const HHandle = () => (
-  <PanelResizeHandle className="relative h-px shrink-0 bg-border-strong cursor-row-resize after:absolute after:inset-x-0 after:-top-1 after:-bottom-1 after:content-[''] hover:bg-primary/60 data-[resize-handle-state=drag]:bg-primary transition-colors" />
-);
 
 export function Workspace() {
   return (
@@ -43,58 +35,44 @@ export function Workspace() {
         </div>
       </header>
 
-      {/* Resizable workspace — 3 columns, each column is an independent vertical stack */}
-      <div className="min-h-0 flex-1 bg-border-strong">
-        <PanelGroup direction="horizontal" className="flex h-full w-full">
-          {/* Col 1: File Explorer / SQLite editor */}
-          <RPanel defaultSize={28} minSize={14} className="min-w-0">
-            <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
-              <RPanel defaultSize={45} minSize={10} className="min-h-0">
-                <Panel title="File Explorer" icon={Folder}>
-                  <FileExplorer />
-                </Panel>
-              </RPanel>
-              <HHandle />
-              <RPanel defaultSize={55} minSize={15} className="min-h-0">
-                <SqlEditor />
-              </RPanel>
-            </PanelGroup>
-          </RPanel>
+      {/* Main grid: 3 cols x 3 rows
+          col 1: File Explorer (rows 1-2)   | col 2: AI (rows 1-2)   | col 3: Saved (1), Clipboard (2)
+          row 3: SQLite editor (cols 1-2)                                            | GEID (col 3)
+      */}
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-[1fr_1fr_1fr] gap-2 p-2">
+        <div className="col-start-1 row-span-2 min-h-0">
+          <Panel title="File Explorer" icon={Folder}>
+            <FileExplorer />
+          </Panel>
+        </div>
 
-          <VHandle />
+        <div className="col-start-2 row-span-2 min-h-0">
+          <Panel title="AI / Agent" icon={MessageSquare}>
+            <AIChat />
+          </Panel>
+        </div>
 
-          {/* Col 2: AI / Agent — fills entire column height */}
-          <RPanel defaultSize={44} minSize={20} className="min-w-0">
-            <Panel title="AI / Agent" icon={MessageSquare}>
-              <AIChat />
-            </Panel>
-          </RPanel>
+        <div className="col-start-3 row-start-1 min-h-0">
+          <Panel title="Prompt & Template Manager" icon={Bookmark}>
+            <PluginSlot label="Saved Prompts / Templates" />
+          </Panel>
+        </div>
 
-          <VHandle />
+        <div className="col-start-3 row-start-2 min-h-0">
+          <Panel title="Clipboard Manager" icon={Clipboard}>
+            <RawInbox />
+          </Panel>
+        </div>
 
-          {/* Col 3: Prompt / Clipboard / GEID — three independent heights */}
-          <RPanel defaultSize={28} minSize={14} className="min-w-0">
-            <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
-              <RPanel defaultSize={28} minSize={10} className="min-h-0">
-                <Panel title="Prompt & Template Manager" icon={Bookmark}>
-                  <PluginSlot label="Saved Prompts / Templates" />
-                </Panel>
-              </RPanel>
-              <HHandle />
-              <RPanel defaultSize={36} minSize={10} className="min-h-0">
-                <Panel title="Clipboard Manager" icon={Clipboard}>
-                  <RawInbox />
-                </Panel>
-              </RPanel>
-              <HHandle />
-              <RPanel defaultSize={36} minSize={10} className="min-h-0">
-                <Panel title="GEID — Activity Log" icon={Activity}>
-                  <ActivityLog />
-                </Panel>
-              </RPanel>
-            </PanelGroup>
-          </RPanel>
-        </PanelGroup>
+        <div className="col-span-2 col-start-1 row-start-3 min-h-0">
+          <SqlEditor />
+        </div>
+
+        <div className="col-start-3 row-start-3 min-h-0">
+          <Panel title="GEID — Activity Log" icon={Activity}>
+            <ActivityLog />
+          </Panel>
+        </div>
       </div>
     </div>
   );
