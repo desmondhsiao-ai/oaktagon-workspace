@@ -43,50 +43,51 @@ export function Workspace() {
         </div>
       </header>
 
-      {/* Resizable workspace */}
+      {/* Resizable workspace — 3 columns, each column is an independent vertical stack */}
       <div className="min-h-0 flex-1 bg-border-strong">
-        <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
-          <RPanel defaultSize={66} minSize={20} className="min-h-0">
-            <PanelGroup direction="horizontal" className="flex h-full w-full">
-              <RPanel defaultSize={28} minSize={12} className="min-w-0">
+        <PanelGroup direction="horizontal" className="flex h-full w-full">
+          {/* Col 1: File Explorer / SQLite editor */}
+          <RPanel defaultSize={28} minSize={14} className="min-w-0">
+            <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
+              <RPanel defaultSize={45} minSize={10} className="min-h-0">
                 <Panel title="File Explorer" icon={Folder}>
                   <FileExplorer />
                 </Panel>
               </RPanel>
-              <VHandle />
-              <RPanel defaultSize={44} minSize={20} className="min-w-0">
-                <Panel title="AI / Agent" icon={MessageSquare}>
-                  <AIChat />
-                </Panel>
-              </RPanel>
-              <VHandle />
-              <RPanel defaultSize={28} minSize={14} className="min-w-0">
-                <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
-                  <RPanel defaultSize={45} minSize={15} className="min-h-0">
-                    <Panel title="Prompt & Template Manager" icon={Bookmark}>
-                      <PluginSlot label="Saved Prompts / Templates" />
-                    </Panel>
-                  </RPanel>
-                  <HHandle />
-                  <RPanel defaultSize={55} minSize={15} className="min-h-0">
-                    <Panel title="Clipboard Manager" icon={Clipboard}>
-                      <RawInbox />
-                    </Panel>
-                  </RPanel>
-                </PanelGroup>
+              <HHandle />
+              <RPanel defaultSize={55} minSize={15} className="min-h-0">
+                <SqlEditor />
               </RPanel>
             </PanelGroup>
           </RPanel>
 
-          <HHandle />
+          <VHandle />
 
-          <RPanel defaultSize={34} minSize={15} className="min-h-0">
-            <PanelGroup direction="horizontal" className="flex h-full w-full">
-              <RPanel defaultSize={72} minSize={30} className="min-w-0">
-                <SqlEditor />
+          {/* Col 2: AI / Agent — fills entire column height */}
+          <RPanel defaultSize={44} minSize={20} className="min-w-0">
+            <Panel title="AI / Agent" icon={MessageSquare}>
+              <AIChat />
+            </Panel>
+          </RPanel>
+
+          <VHandle />
+
+          {/* Col 3: Prompt / Clipboard / GEID — three independent heights */}
+          <RPanel defaultSize={28} minSize={14} className="min-w-0">
+            <PanelGroup direction="vertical" className="flex h-full w-full flex-col">
+              <RPanel defaultSize={28} minSize={10} className="min-h-0">
+                <Panel title="Prompt & Template Manager" icon={Bookmark}>
+                  <PluginSlot label="Saved Prompts / Templates" />
+                </Panel>
               </RPanel>
-              <VHandle />
-              <RPanel defaultSize={28} minSize={14} className="min-w-0">
+              <HHandle />
+              <RPanel defaultSize={36} minSize={10} className="min-h-0">
+                <Panel title="Clipboard Manager" icon={Clipboard}>
+                  <RawInbox />
+                </Panel>
+              </RPanel>
+              <HHandle />
+              <RPanel defaultSize={36} minSize={10} className="min-h-0">
                 <Panel title="GEID — Activity Log" icon={Activity}>
                   <ActivityLog />
                 </Panel>
