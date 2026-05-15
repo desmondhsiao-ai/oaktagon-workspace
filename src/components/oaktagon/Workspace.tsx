@@ -14,14 +14,13 @@ import { RawInbox } from "./RawInbox";
 import { PluginSlot } from "./PluginSlot";
 import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
-import { Group, Panel as RPanel, Separator } from "react-resizable-panels";
+import { PanelGroup, Panel as RPanel, PanelResizeHandle } from "react-resizable-panels";
 
-// Wider hit-areas so handles are easy to grab; visual line stays 1px.
 const VHandle = () => (
-  <Separator className="relative w-px shrink-0 bg-border-strong cursor-col-resize after:absolute after:inset-y-0 after:-left-1 after:-right-1 after:content-[''] hover:bg-primary/60 data-[resize-handle-state=drag]:bg-primary transition-colors" />
+  <PanelResizeHandle className="relative w-px shrink-0 bg-border-strong cursor-col-resize after:absolute after:inset-y-0 after:-left-1 after:-right-1 after:content-[''] hover:bg-primary/60 data-[resize-handle-state=drag]:bg-primary transition-colors" />
 );
 const HHandle = () => (
-  <Separator className="relative h-px shrink-0 bg-border-strong cursor-row-resize after:absolute after:inset-x-0 after:-top-1 after:-bottom-1 after:content-[''] hover:bg-primary/60 data-[resize-handle-state=drag]:bg-primary transition-colors" />
+  <PanelResizeHandle className="relative h-px shrink-0 bg-border-strong cursor-row-resize after:absolute after:inset-x-0 after:-top-1 after:-bottom-1 after:content-[''] hover:bg-primary/60 data-[resize-handle-state=drag]:bg-primary transition-colors" />
 );
 
 export function Workspace() {
