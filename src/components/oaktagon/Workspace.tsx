@@ -14,11 +14,14 @@ import { RawInbox } from "./RawInbox";
 import { PluginSlot } from "./PluginSlot";
 import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/components/ui/resizable";
+import { Group, Panel as RPanel, Separator } from "react-resizable-panels";
+
+const VHandle = () => (
+  <Separator className="w-px shrink-0 bg-border-strong hover:bg-primary/60 transition-colors data-[resize-handle-state=drag]:bg-primary cursor-col-resize" />
+);
+const HHandle = () => (
+  <Separator className="h-px shrink-0 bg-border-strong hover:bg-primary/60 transition-colors data-[resize-handle-state=drag]:bg-primary cursor-row-resize" />
+);
 
 export function Workspace() {
   return (
