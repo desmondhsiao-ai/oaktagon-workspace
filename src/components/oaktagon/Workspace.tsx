@@ -45,57 +45,55 @@ export function Workspace() {
 
       {/* Resizable workspace */}
       <div className="min-h-0 flex-1 bg-border-strong">
-        <ResizablePanelGroup direction="vertical">
-          {/* Top region: File Explorer | AI | (Prompt / Clipboard) */}
-          <ResizablePanel defaultSize={66} minSize={20}>
-            <ResizablePanelGroup direction="horizontal">
-              <ResizablePanel defaultSize={28} minSize={12}>
+        <Group orientation="vertical" className="flex h-full w-full flex-col">
+          <RPanel defaultSize={66} minSize={20} className="min-h-0">
+            <Group orientation="horizontal" className="flex h-full w-full">
+              <RPanel defaultSize={28} minSize={12} className="min-w-0">
                 <Panel title="File Explorer" icon={Folder}>
                   <FileExplorer />
                 </Panel>
-              </ResizablePanel>
-              <ResizableHandle />
-              <ResizablePanel defaultSize={44} minSize={20}>
+              </RPanel>
+              <VHandle />
+              <RPanel defaultSize={44} minSize={20} className="min-w-0">
                 <Panel title="AI / Agent" icon={MessageSquare}>
                   <AIChat />
                 </Panel>
-              </ResizablePanel>
-              <ResizableHandle />
-              <ResizablePanel defaultSize={28} minSize={14}>
-                <ResizablePanelGroup direction="vertical">
-                  <ResizablePanel defaultSize={45} minSize={15}>
+              </RPanel>
+              <VHandle />
+              <RPanel defaultSize={28} minSize={14} className="min-w-0">
+                <Group orientation="vertical" className="flex h-full w-full flex-col">
+                  <RPanel defaultSize={45} minSize={15} className="min-h-0">
                     <Panel title="Prompt & Template Manager" icon={Bookmark}>
                       <PluginSlot label="Saved Prompts / Templates" />
                     </Panel>
-                  </ResizablePanel>
-                  <ResizableHandle />
-                  <ResizablePanel defaultSize={55} minSize={15}>
+                  </RPanel>
+                  <HHandle />
+                  <RPanel defaultSize={55} minSize={15} className="min-h-0">
                     <Panel title="Clipboard Manager" icon={Clipboard}>
                       <RawInbox />
                     </Panel>
-                  </ResizablePanel>
-                </ResizablePanelGroup>
-              </ResizablePanel>
-            </ResizablePanelGroup>
-          </ResizablePanel>
+                  </RPanel>
+                </Group>
+              </RPanel>
+            </Group>
+          </RPanel>
 
-          <ResizableHandle />
+          <HHandle />
 
-          {/* Bottom region: SqlEditor | GEID */}
-          <ResizablePanel defaultSize={34} minSize={15}>
-            <ResizablePanelGroup direction="horizontal">
-              <ResizablePanel defaultSize={72} minSize={30}>
+          <RPanel defaultSize={34} minSize={15} className="min-h-0">
+            <Group orientation="horizontal" className="flex h-full w-full">
+              <RPanel defaultSize={72} minSize={30} className="min-w-0">
                 <SqlEditor />
-              </ResizablePanel>
-              <ResizableHandle />
-              <ResizablePanel defaultSize={28} minSize={14}>
+              </RPanel>
+              <VHandle />
+              <RPanel defaultSize={28} minSize={14} className="min-w-0">
                 <Panel title="GEID — Activity Log" icon={Activity}>
                   <ActivityLog />
                 </Panel>
-              </ResizablePanel>
-            </ResizablePanelGroup>
-          </ResizablePanel>
-        </ResizablePanelGroup>
+              </RPanel>
+            </Group>
+          </RPanel>
+        </Group>
       </div>
     </div>
   );
