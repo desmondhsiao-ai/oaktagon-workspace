@@ -139,30 +139,10 @@ export function Workspace() {
     );
   };
 
-  // Auto-arrange: tile in a grid sized to canvas
+  // Auto-arrange: reset to the default layout
   const autoArrange = () => {
-    const c = canvasRef.current;
-    if (!c) return;
-    const W = c.clientWidth;
-    const H = c.clientHeight;
-    const n = wins.length;
-    const cols = Math.ceil(Math.sqrt(n));
-    const rows = Math.ceil(n / cols);
-    const cellW = Math.floor(W / cols);
-    const cellH = Math.floor(H / rows);
-    setWins((ws) =>
-      ws.map((w, i) => {
-        const r = Math.floor(i / cols);
-        const c2 = i % cols;
-        return {
-          ...w,
-          x: snap(c2 * cellW + 4),
-          y: snap(r * cellH + 4),
-          w: snap(cellW - 8),
-          h: snap(cellH - 8),
-        };
-      }),
-    );
+    setWins(initialWindows);
+    setOrder(initialWindows.map((w) => w.id));
   };
 
   return (
