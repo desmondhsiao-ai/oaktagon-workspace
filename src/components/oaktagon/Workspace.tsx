@@ -15,6 +15,7 @@ import {
   Settings,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import logoUrl from "@/assets/oaktagon-logo.svg";
 import { FileExplorer } from "./FileExplorer";
 import { AIChat } from "./AIChat";
 import { RawInbox } from "./RawInbox";
