@@ -150,9 +150,8 @@ export function Workspace() {
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-background text-foreground">
       <header className="flex h-10 shrink-0 items-center justify-between border-b border-border-strong bg-surface-2 px-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-primary text-primary-foreground">
-            <span className="font-mono text-[10px] font-bold">O</span>
-          </div>
+          <img src={logoUrl} alt="Oaktagon" className="h-5 w-5" />
+
           <span className="text-[13px] font-semibold tracking-tight">Oaktagon</span>
           <span className="text-muted-foreground">/</span>
           <span className="font-mono text-[11px] text-muted-foreground">workspace · acme-co</span>
