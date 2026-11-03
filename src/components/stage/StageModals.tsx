@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Clipboard, Monitor, Upload, Sparkles, Save, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -12,6 +12,8 @@ export function StageModals() {
   const [text, setText] = useState(''); const [image, setImage] = useState<string>(); const [source, setSource] = useState('Manual');
   const [result, setResult] = useState<Extraction>(); const [type, setType] = useState<EventType>('Decision'); const [parent, setParent] = useState('');
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [draft, setDraft] = useState<Settings>(settings); const [confirmed, setConfirmed] = useState(false);
+  useEffect(() => { if (settingsOpen) setDraft(settings); }, [settingsOpen, settings]);
+  useEffect(() => { if (captureOpen) setParent(selected || ''); }, [captureOpen, selected]);
   function changeText(value: string) { setText(value); setResult(undefined); setConfirmed(false); }
   async function clipboard() {
     setError(''); try {
