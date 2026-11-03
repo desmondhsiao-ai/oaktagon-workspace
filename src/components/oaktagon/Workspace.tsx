@@ -17,11 +17,12 @@ import {
 import type { LucideIcon } from "lucide-react";
 import logoUrl from "@/assets/oaktagon-logo.svg";
 import { FileExplorer } from "./FileExplorer";
-import { AIChat } from "./AIChat";
 import { RawInbox } from "./RawInbox";
-import { PluginSlot } from "./PluginSlot";
-import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
+import { Button } from "@/components/ui/button";
+import { StageProvider, useStage } from "@/components/stage/StageProvider";
+import { StageModals } from "@/components/stage/StageModals";
+import { DecisionChain, StageLock, StageLog, StageActivity } from "@/components/stage/StagePanels";
 
 type WindowDef = {
   id: string;
@@ -37,11 +38,11 @@ type WindowDef = {
 
 const initialWindows: WindowDef[] = [
   { id: "files",     title: "File Explorer",             icon: Folder,        body: <FileExplorer />,                       x: 8,    y: 8,   w: 320, h: 420, chrome: true },
-  { id: "ai",        title: "AI / Agent",                icon: MessageSquare, body: <AIChat />,                              x: 340,  y: 8,   w: 520, h: 420, chrome: true },
-  { id: "prompts",   title: "Prompt & Template Manager", icon: Bookmark,      body: <PluginSlot label="Saved Prompts" />,    x: 870,  y: 8,   w: 360, h: 200, chrome: true },
-  { id: "clipboard", title: "Clipboard Manager",         icon: Clipboard,     body: <RawInbox />,                            x: 870,  y: 218, w: 360, h: 210, chrome: true },
-  { id: "sql",       title: "SQLite Editor",             icon: Database,      body: <SqlEditor />,                           x: 8,    y: 440, w: 850, h: 360, chrome: false },
-  { id: "log",       title: "GEID — Activity Log",       icon: Activity,      body: <ActivityLog />,                         x: 870,  y: 440, w: 360, h: 360, chrome: true },
+  { id: "ai",        title: "Stage Log / SQLite",         icon: Database, body: <DataWindow />, x: 340, y: 8, w: 520, h: 420, chrome: true },
+  { id: "prompts",   title: "Stage Lock",                 icon: Bookmark, body: <StageLock />, x: 870, y: 8, w: 360, h: 420, chrome: true },
+  { id: "clipboard", title: "Raw Data Inbox",             icon: Clipboard, body: <RawInbox />, x: 8, y: 440, w: 320, h: 360, chrome: true },
+  { id: "sql",       title: "Decision Chain / Context",   icon: MessageSquare, body: <DecisionChain />, x: 340, y: 440, w: 520, h: 360, chrome: true },
+  { id: "log",       title: "GEID — Activity Log",         icon: Activity, body: <StageActivity />, x: 870, y: 440, w: 360, h: 360, chrome: true },
 ];
 
 const GRID = 16;
@@ -51,6 +52,16 @@ const snap = (v: number) => Math.round(v / GRID) * GRID;
 type Guide = { type: "v" | "h"; pos: number };
 
 export function Workspace() {
+  return <StageProvider><WorkspaceCanvas /><StageModals /></StageProvider>;
+}
+
+function DataWindow() {
+  const [view, setView] = useState("stage");
+  return <div className="flex h-full min-h-0 flex-col"><div className="flex shrink-0 gap-1 border-b border-border bg-surface-2 px-2 py-1" role="tablist"><Button role="tab" aria-selected={view === "stage"} size="sm" variant={view === "stage" ? "secondary" : "ghost"} onClick={() => setView("stage")}>Stage Log</Button><Button role="tab" aria-selected={view === "sqlite"} size="sm" variant={view === "sqlite" ? "secondary" : "ghost"} onClick={() => setView("sqlite")}>SQLite · demo</Button></div><div className="min-h-0 flex-1 overflow-auto">{view === "stage" ? <StageLog /> : <SqlEditor />}</div></div>;
+}
+
+function WorkspaceCanvas() {
+  const { setCaptureOpen, setSettingsOpen, settings, notice } = useStage();
   const [wins, setWins] = useState(initialWindows);
   const [order, setOrder] = useState(initialWindows.map((w) => w.id));
   const [snapGrid, setSnapGrid] = useState(true);
@@ -154,10 +165,11 @@ export function Workspace() {
 
           <span className="text-[13px] font-semibold tracking-tight">Oaktagon</span>
           <span className="text-muted-foreground">/</span>
-          <span className="font-mono text-[11px] text-muted-foreground">workspace · acme-co</span>
+           <span className="font-mono text-[11px] text-muted-foreground">Stage L · operations</span>
         </div>
 
         <div className="flex items-center gap-1">
+          <Button size="sm" className="h-7 text-[11px]" onClick={() => setCaptureOpen(true)}><Clipboard />Log (Oaktagon)</Button>
           <ToolbarButton onClick={autoAlign} icon={AlignStartVertical} label="Auto align" />
           <ToolbarButton onClick={autoArrange} icon={LayoutGrid} label="Auto arrange" />
           <ToolbarToggle
@@ -173,15 +185,14 @@ export function Workspace() {
             label="Snap to object"
           />
           <span className="mx-2 h-4 w-px bg-border" />
-          <span className="font-mono text-[10.5px] text-muted-foreground">connected · 3 dbs</span>
-          <Bell className="ml-2 h-3.5 w-3.5 text-muted-foreground" />
-          <Settings className="ml-2 h-3.5 w-3.5 text-muted-foreground" />
+          <span className="font-mono text-[10.5px] text-muted-foreground">{settings.provider}</span>
+          <Button variant="ghost" size="icon" className="h-7 w-7" title="AI engine settings" aria-label="AI engine settings" onClick={() => setSettingsOpen(true)}><Settings /></Button>
         </div>
       </header>
 
       <div
         ref={canvasRef}
-        className="relative min-h-0 flex-1 overflow-hidden"
+        className="relative min-h-0 flex-1 overflow-auto"
         style={{
           backgroundImage:
             "radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0)",
@@ -215,7 +226,6 @@ export function Workspace() {
               position={{ x: w.x, y: w.y }}
               minWidth={240}
               minHeight={140}
-              bounds="parent"
               dragGrid={snapGrid ? [1, 1] : undefined}
               resizeGrid={snapGrid ? [GRID, GRID] : undefined}
               dragHandleClassName={`drag-${w.id}`}
@@ -284,6 +294,7 @@ export function Workspace() {
           );
         })}
       </div>
+      <footer className="shrink-0 truncate border-t border-border bg-surface-2 px-3 py-1 font-mono text-[10px] text-muted-foreground" role="status">{notice}</footer>
     </div>
   );
 }
@@ -298,14 +309,14 @@ function ToolbarButton({
   label: string;
 }) {
   return (
-    <button
+    <Button variant="ghost"
       onClick={onClick}
       title={label}
       className="flex items-center gap-1.5 rounded-sm border border-transparent px-2 py-1 font-mono text-[10.5px] text-foreground/80 hover:border-border hover:bg-surface-3"
     >
       <Icon className="h-3.5 w-3.5" />
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -321,7 +332,7 @@ function ToolbarToggle({
   label: string;
 }) {
   return (
-    <button
+    <Button variant="ghost" aria-pressed={active}
       onClick={onClick}
       title={label}
       className={`flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[10.5px] transition-colors ${
@@ -332,6 +343,6 @@ function ToolbarToggle({
     >
       <Icon className="h-3.5 w-3.5" />
       {label}
-    </button>
+    </Button>
   );
 }

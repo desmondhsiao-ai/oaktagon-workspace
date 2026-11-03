@@ -1,7 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -68,11 +67,13 @@
   --color-grid-line: var(--grid-line);
   --color-row-alt: var(--row-alt);
   --color-row-hover: var(--row-hover);
+  --color-overlay: var(--overlay);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
 
 :root {
+  --overlay: oklch(0 0 0 / 80%);
   --radius: 0.375rem;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -132,6 +133,7 @@
 @layer base {
   * {
     border-color: var(--color-border);
+    letter-spacing: 0 !important;
   }
   html, body, #root {
     height: 100%;
