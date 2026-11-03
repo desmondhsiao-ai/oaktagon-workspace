@@ -17,10 +17,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import logoUrl from "@/assets/oaktagon-logo.svg";
 import { FileExplorer } from "./FileExplorer";
-import { AIChat } from "./AIChat";
 import { RawInbox } from "./RawInbox";
-import { PluginSlot } from "./PluginSlot";
-import { ActivityLog } from "./ActivityLog";
 import { SqlEditor } from "./SqlEditor";
 import { Button } from "@/components/ui/button";
 import { StageProvider, useStage } from "@/components/stage/StageProvider";
