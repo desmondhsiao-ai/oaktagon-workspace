@@ -6,10 +6,14 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Oaktagon — Business Workspace" },
+      { property: "og:title", content: "Oaktagon × Stage L — Operations Workspace" },
+      { property: "og:description", content: "Capture workplace context, connect decision logs, and verify master-file objectives in Oaktagon." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
-          "Oaktagon: a multi-panel workspace for managing business data and generating documents from a single SQLite source of truth.",
+          "Oaktagon × Stage L: a desktop operations workspace for clipboard and screen capture, AI extraction, linked decision logs, and verified master-file governance.",
       },
     ],
   }),
