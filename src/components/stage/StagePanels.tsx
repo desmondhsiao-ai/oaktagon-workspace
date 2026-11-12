@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Download, Trash2, Link2, LockKeyhole, Unlock, Plus, Check, FileUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useStage } from './StageProvider';
+import { Confidence } from './StageModals';
+import { VflTile } from './VflTile';
+import { similarity } from '@/lib/stage/vfl';
 import { ancestors, canUnlock, verify, unlock, type Master, type Objective } from '@/lib/stage/model';
 const field = 'w-full min-w-0 border border-border bg-background px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-primary';
 function download(blob: Blob, name: string) { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
@@ -37,4 +40,17 @@ export function StageLock() {
       <div className="flex flex-wrap gap-2"><Button size="sm" disabled={!canUnlock(m)} onClick={release}><Unlock />Verify & unlock</Button><Button variant="outline" size="sm" disabled={m.locked} onClick={() => download(m.bytes,m.name)}><Download />Master copy</Button>{!m.locked && <Button variant="outline" size="sm" onClick={() => update({locked:true,objectives:m.objectives.map(o => ({...o,verified:false,evidence:''}))})}><LockKeyhole />Lock again</Button>}</div><p className="text-[10px] text-muted-foreground">Verification is your recorded attestation; file contents are not automatically inspected.</p></>}
   </div>;
 }
-export function StageActivity() { const { state, notice } = useStage(); return <div className="p-3 font-mono text-[11px]"><p role="status" className="mb-3 text-primary break-words">{notice}</p>{state.entries.slice().reverse().slice(0,20).map(e => <div key={e.id} className="border-b border-border py-2"><span className="text-muted-foreground">{new Date(e.timestamp).toLocaleTimeString()} · {e.source}</span><p className="mt-1 break-words">{e.summary}</p></div>)}</div>; }
+export function StageActivity() {
+  const { state, notice, setNotice } = useStage(); const [open, setOpen] = useState<string | null>(null);
+  const withVfl = state.entries.filter(e => e.vfl);
+  return <div className="p-2 font-mono text-[11px]"><p role="status" className="mb-2 text-primary break-words">{notice}</p>{state.entries.slice().reverse().slice(0,30).map(e => {
+    const near = e.vfl ? withVfl.filter(o => o.id !== e.id).map(o => ({ o, s: similarity(e.vfl!.hash, o.vfl!.hash) })).sort((a,b) => b.s - a.s)[0] : undefined;
+    return <div key={e.id} className="border-b border-border py-1.5">
+      <div className="flex flex-wrap items-center gap-1.5"><span className="text-muted-foreground">{new Date(e.timestamp).toLocaleTimeString()}</span><span className="text-primary">{e.geid || 'legacy'}</span>{e.confidence !== undefined && <Confidence value={e.confidence} />}<span className="border border-border px-1 text-muted-foreground">{e.contentType || e.source}</span></div>
+      {e.parentGeid && <div className="text-muted-foreground">↳ {e.parentGeid}</div>}
+      <p className="mt-1 break-words">{e.summary}</p>
+      {e.vfl && <div className="mt-1"><VflTile vfl={e.vfl} compact />{near && <div className="text-muted-foreground">nearest visual: {near.o.geid || near.o.id.slice(0,6)} · {(near.s*100).toFixed(1)}%</div>}</div>}
+      {e.xml && <div className="mt-1 flex gap-1"><Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={() => setOpen(open === e.id ? null : e.id)}>{open === e.id ? 'Hide XML' : 'XML'}</Button><Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={() => navigator.clipboard?.writeText(e.xml!).then(() => setNotice('GEID XML copied'), () => setNotice('Clipboard write denied'))}>Copy XML</Button></div>}
+      {open === e.id && <pre className="mt-1 max-h-64 overflow-auto border border-border bg-surface-2 p-2 text-[10px] whitespace-pre">{e.xml}</pre>}
+    </div>; })}</div>;
+}
